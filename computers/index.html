@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phil's Used Computers</title>
+<meta name="claude:search" content="A local shop page for used business laptops, desktops and monitors, with a deep blue illustrated header, featured picks, and a spec-by-spec list of listings grouped by model and grade with big prices. Buyers filter by type, brand, price, screen size, memory and Windows 11, open any listing on its own link, work out bulk monitor prices, read delivery, payment and warranty terms, and reveal a phone number or email with a tap. Starts light with a dark mode switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0e1118);--ink:light-dark(#121722,#edf0f6);--mute:light-dark(#5a6273,#a2aabb);
+--line:light-dark(#e3e6ec,#252b38);--soft:light-dark(#f5f6f8,#161a24);--card:light-dark(#ffffff,#131722);
+--acc:light-dark(#1747b5,#8eaefe);--on:light-dark(#ffffff,#0b1430);--tint:light-dark(#eaf0fd,#18223f);
+--hero:light-dark(#123b9c,#0b2461);--hero2:light-dark(#0d2f80,#081a48);--board:light-dark(#f3f3f0,#20242e);--board2:light-dark(#e6e6e2,#191c25)}
+:root.dark{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:76px}
+body.lock{overflow:hidden}
+a{color:var(--acc)}
+img{max-width:100%}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800;letter-spacing:-.015em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:tabular-nums}
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 18px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--acc)}
+.pri{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.pri:hover{filter:brightness(1.08)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hero :focus-visible{outline-color:#fff}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logo svg{width:34px;height:34px;flex:none}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px}
+.nav a:hover{background:var(--soft)}
+#mode{flex:none;min-height:40px;padding:0 14px;font-size:15px}
+@media(max-width:700px){.bar .wrap{flex-wrap:wrap;gap:6px 12px}.nav{order:3;flex-basis:100%;margin-inline:-12px}.logo{flex:1}}
+
+/* hero */
+.hero{background:linear-gradient(160deg,var(--hero),var(--hero2));color:#fff;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.04}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);margin:18px 0 0;max-width:46ch;color:#dbe5ff}
+.counts{display:flex;flex-wrap:wrap;gap:12px 34px;margin:26px 0 28px}
+.counts a{color:#fff;text-decoration:none}
+.counts b{display:block;font-size:clamp(34px,4vw,46px);line-height:1;font-weight:800}
+.counts span{font-size:15px;color:#c9d6ff}
+.cta{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:clamp(36px,5vw,64px)}
+.cta .btn{background:#fff;color:#0d2f80;border-color:#fff}
+.cta .ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.scene{align-self:end;margin-bottom:-2px}
+.scene svg{display:block;width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{max-width:560px;margin-inline:auto;width:100%}.cta{padding-bottom:4px}}
+
+/* terms strip */
+.terms{background:var(--bg);padding-top:0;padding-bottom:0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px;background:var(--card)}
+.strip>div{padding:18px 20px;border-left:1px solid var(--line)}
+.strip>div:first-child{border-left:0}
+.strip b{display:block;font-size:17px;line-height:1.25}
+.strip span{font-size:15px;color:var(--mute)}
+.strip details summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:15px;list-style:none;min-height:32px;display:flex;align-items:center}
+.strip details summary::-webkit-details-marker{display:none}
+.strip details[open] summary{margin-bottom:4px}
+.strip details p{margin:6px 0 0;font-size:15px;color:var(--ink)}
+@media(max-width:900px){.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip>div:nth-child(3){border-left:0}.strip>div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:480px){.strip{grid-template-columns:minmax(0,1fr)}.strip>div{border-left:0;border-top:1px solid var(--line)}.strip>div:first-child{border-top:0}}
+
+/* section heads */
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.sh h2{font-size:clamp(28px,3.4vw,40px)}
+.sh p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+
+/* feedback */
+.fb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px;align-items:center;padding-block:clamp(28px,4vw,48px)}
+.fb h2{font-size:clamp(24px,2.6vw,30px)}
+.fb .slot{border:2px dashed var(--line);border-radius:16px;padding:22px 24px;display:flex;gap:18px;align-items:center;color:var(--mute)}
+.fb .stars{display:flex;gap:3px;flex:none}
+.fb .stars svg{width:22px;height:22px;fill:var(--line)}
+@media(max-width:760px){.fb{grid-template-columns:minmax(0,1fr)}}
+
+/* featured */
+.feat{background:var(--soft)}
+.fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:1000px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.fcard:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(10,30,80,.12)}
+.fcard .pic{aspect-ratio:4/3;display:block}
+.fcard .pic svg{width:100%;height:100%;display:block}
+.fcard .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.fcard h3{font-size:19px;font-weight:700}
+.fcard p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.fcard .pr{font-size:30px;font-weight:800;line-height:1.1;margin-top:6px}
+.fcard .pr small{font-size:14px;font-weight:600;color:var(--mute)}
+.fcard .was{text-decoration:line-through;color:var(--mute);font-size:17px;font-weight:600;margin-left:6px}
+
+/* shop */
+.shop .layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px;align-items:start}
+aside.filters{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
+.fg{border-bottom:1px solid var(--line);padding:14px 0}
+.fg:first-child{padding-top:0}
+.fg h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.opt{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:16px}
+.opt input{width:20px;height:20px;accent-color:var(--acc);flex:none;margin:0}
+.opt span{flex:1}
+.opt em{font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.opt.zero{color:var(--mute)}
+.fg .later{font-size:14px;color:var(--mute);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#shown{margin:0;font-size:16px;color:var(--mute)}
+#shown b{color:var(--ink)}
+.sortl{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+select{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chips:empty{display:none}
+.chip{min-height:36px;padding:0 10px 0 14px;border-radius:99px;background:var(--tint);border-color:transparent;color:var(--acc);font-size:15px}
+.chip svg{width:14px;height:14px}
+.chip.clear{background:none;color:var(--mute);text-decoration:underline;padding:0 8px}
+#mfilter{display:none}
+@media(max-width:900px){
+ .shop .layout{grid-template-columns:minmax(0,1fr)}
+ aside.filters{position:fixed;inset:auto 0 0 0;top:auto;max-height:82vh;background:var(--bg);z-index:40;border-radius:18px 18px 0 0;padding:8px 20px 20px;box-shadow:0 -10px 40px rgba(0,0,0,.25);transform:translateY(105%);transition:transform .2s;padding-right:20px}
+ aside.filters.open{transform:none}
+ #mfilter{display:inline-flex;position:fixed;left:16px;bottom:80px;z-index:30;box-shadow:0 6px 18px rgba(10,30,80,.3);border-radius:99px}
+ #mfilter[hidden]{display:none}
+}
+.sheethead{display:none}
+@media(max-width:900px){.sheethead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-8px;background:var(--bg);padding:10px 0;z-index:1;border-bottom:1px solid var(--line)}.sheethead h2{font-size:22px}.sheetfoot{position:sticky;bottom:-20px;background:var(--bg);padding:12px 0 4px}.sheetfoot button{width:100%}}
+.sheetfoot{display:none}@media(max-width:900px){.sheetfoot{display:block}}
+.scrim{display:none}
+@media(max-width:900px){.scrim.on{display:block;position:fixed;inset:0;background:rgba(5,10,25,.45);z-index:35}}
+
+/* listing rows */
+#list{display:grid;gap:14px}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr) 210px;gap:4px 22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;align-items:start}
+.item.gone{opacity:.65}
+.thumb{display:block;border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.thumb svg{width:100%;height:100%;display:block}
+.item h3{font-size:20px;font-weight:700}
+.item h3 a{color:var(--ink);text-decoration:none}
+.item h3 a:hover{color:var(--acc)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0 10px;align-items:center}
+.tag{font-size:14px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.tag.av{background:var(--tint);color:var(--acc)}
+.tag.sold{background:var(--ink);color:var(--bg)}
+.tag.test{background:none;border:1px solid var(--line);color:var(--mute)}
+dl.specs{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 16px;font-size:15px}
+dl.specs dt{color:var(--mute)}
+dl.specs dd{margin:0}
+.after{font-size:14px;color:var(--mute);margin:8px 0 0}
+.note{font-size:15px;margin:8px 0 0}
+.buy{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.big{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.big sup{font-size:.5em;vertical-align:.7em;margin-right:1px}
+.small{font-size:14px;color:var(--mute);line-height:1.35}
+.small b{color:var(--ink);font-weight:600}
+.buy .btn{width:100%}
+@media(max-width:760px){
+ .item{grid-template-columns:104px minmax(0,1fr);gap:12px 14px;padding:14px}
+ .item .info{display:contents}
+ .item .head{grid-column:2}
+ .item .body{grid-column:1/-1}
+ .buy{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid var(--line);padding-top:12px}
+ .buy .btn{width:auto;flex:1}
+ .buy .pp{flex-basis:100%;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:32px;text-align:center;color:var(--mute)}
+.sold-list{margin-top:36px}
+.sold-list h3{font-size:22px;margin-bottom:12px}
+.sold-list ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.sold-list li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;gap:10px;font-size:15px}
+
+/* monitors */
+.mon{background:var(--soft)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:stretch}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.ladder{display:grid;gap:10px}
+.rung{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rung.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.rung .q{font-weight:700}
+.rung .track{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}
+.rung .fill{height:100%;background:var(--acc);border-radius:99px}
+.rung .p{text-align:right;font-weight:800;font-size:22px}
+.rung .p small{display:block;font-size:13px;color:var(--mute);font-weight:500}
+@media(max-width:480px){.rung{grid-template-columns:90px minmax(0,1fr) 80px;gap:10px;padding:10px 12px}}
+.calc{background:var(--hero);color:#fff;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.calc h3{font-size:22px}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:52px;padding:0;font-size:24px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
+.stepper input{width:100px;text-align:center;font:inherit;font-size:28px;font-weight:800;min-height:52px;border-radius:10px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff}
+.calc .tot{font-size:clamp(40px,5vw,56px);font-weight:800;line-height:1}
+.calc .sub{color:#cfdbff;font-size:15px;margin:0}
+.calc .btn{background:#fff;color:#0d2f80;border-color:#fff;align-self:flex-start}
+
+.bulk{padding-block:0 clamp(36px,5vw,72px);background:var(--soft)}
+.bulkbox{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;border:2px solid var(--acc);border-radius:18px;padding:24px;background:var(--card)}
+.bulkbox h2{font-size:clamp(24px,2.6vw,30px);margin-bottom:8px}.bulkbox p{margin:0;max-width:56ch}
+.bulkp{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+/* bundles */
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.bundle{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.bundle .pics{display:grid;grid-template-columns:1fr 1fr;background:var(--board)}
+.bundle .pics svg{width:100%;height:auto;display:block}
+.bundle .tx{padding:16px 18px 18px;display:grid;gap:6px}
+.bundle h3{font-size:19px;font-weight:700}
+.bundle ul{margin:0;padding:0;list-style:none;font-size:15px;color:var(--mute)}
+.bundle ul li{display:flex;justify-content:space-between;gap:10px}
+.bundle .pr{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+
+/* delivery / about */
+.deliv .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.deliv .cols{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.box h3{font-size:21px;margin-bottom:10px}
+.box p{margin:0 0 8px}
+.zone{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.zone span{background:var(--tint);color:var(--acc);font-weight:600;padding:6px 12px;border-radius:99px;font-size:15px}
+.zone.paid span{background:var(--soft);color:var(--ink)}
+.kv{font-size:34px;font-weight:800;line-height:1;margin-bottom:6px}
+.about{background:var(--hero);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,60px);align-items:center}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about h2{font-size:clamp(30px,3.6vw,44px)}
+.about p{color:#dbe5ff;max-width:56ch}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cert{background:#fff;color:#0d2f80;border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:2px}
+.cert b{font-size:clamp(24px,3vw,34px);line-height:1}
+.cert span{font-size:14px;color:#4a5a86}
+@media(max-width:420px){.certs{grid-template-columns:minmax(0,1fr)}}
+.reveal{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.about .reveal button{background:#fff;color:#0d2f80;border-color:#fff}
+.about .reveal a{color:#fff}
+.shown{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}
+.shown .val{font-size:22px;font-weight:800}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+/* contact bar */
+.cbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 24px rgba(10,30,80,.08)}
+.cbar .wrap{display:flex;align-items:center;gap:12px}
+.cbar .who{flex:1;font-weight:700;line-height:1.2}
+.cbar .who span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.cbar .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cbar .val{font-weight:800;font-size:18px;color:var(--ink);text-decoration:none}
+@media(max-width:560px){.cbar.rev .who{display:none}.cbar .who span{display:none}.cbar .who{font-size:15px}.cbar button,.cbar .btn{padding:0 12px;font-size:15px}}
+#top{position:fixed;right:16px;bottom:80px;z-index:30;width:48px;height:48px;padding:0;border-radius:99px;box-shadow:0 6px 18px rgba(10,30,80,.2)}
+#top[hidden]{display:none}
+#top svg{width:20px;height:20px}
+
+/* detail */
+.dv{position:fixed;inset:0;z-index:50;display:none}
+.dv.on{display:block}
+.dv .sc{position:absolute;inset:0;background:rgba(5,10,25,.5)}
+.dv .panel{position:absolute;top:0;right:0;bottom:0;width:min(620px,100%);background:var(--bg);overflow:auto;padding:0 0 40px}
+.dv .ph{background:var(--board);position:relative}
+.dv .ph svg{display:block;width:100%;height:auto}
+.dv .x{position:absolute;top:12px;right:12px;width:44px;padding:0;border-radius:99px}
+.dv .in{padding:22px clamp(16px,4vw,32px);display:grid;gap:14px}
+.dv h2{font-size:clamp(26px,3vw,32px)}
+.dv .pp{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dv .big{font-size:48px}
+.dv dl.specs{font-size:16px;gap:8px 20px;border-top:1px solid var(--line);padding-top:14px}
+.ids{display:flex;flex-wrap:wrap;gap:6px}
+.ids span{font-size:13px;padding:2px 8px;border-radius:6px;border:1px solid var(--line);color:var(--mute);font-variant-numeric:tabular-nums}
+.ids span.s{text-decoration:line-through}
+.sim{border-top:1px solid var(--line);padding-top:16px}
+.sim h3{font-size:19px;margin-bottom:10px}
+.sim a{display:flex;align-items:center;gap:12px;padding:8px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.sim a svg{width:84px;height:63px;flex:none;border-radius:8px}
+.sim a span{flex:1;font-weight:600}
+.sim a b{font-size:20px}
+.soldnote{background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+<a class="logo" href="#shop" aria-label="Phil's Used Computers">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="var(--acc)"/><rect x="8" y="10" width="24" height="16" rx="2" fill="var(--on)"/><rect x="11" y="13" width="18" height="10" rx="1" fill="var(--acc)" opacity=".35"/><path d="M15 31h10M20 26v5" stroke="var(--on)" stroke-width="2.6" stroke-linecap="round"/></svg>
+Phil's Used Computers</a>
+<nav class="nav" aria-label="Sections">
+<a href="#laptops">Laptops</a><a href="#desktops">Desktops</a><a href="#monitors">Monitors</a><a href="#sets">Sets</a><a href="#delivery">Delivery</a><a href="#about">About</a>
+</nav>
+<button type="button" id="mode" aria-pressed="false">Dark mode</button>
+</div></div>
+
+<header class="hero band"><div class="wrap">
+<div>
+<h1>Used business laptops, desktops and monitors in St. John's</h1>
+<p class="lead">Dell and HP office machines from a government surplus lot, checked by a CompTIA-certified tech and brought to your door.</p>
+<div class="counts" id="counts"></div>
+<div class="cta"><a class="btn" href="#laptops">Shop laptops</a><a class="btn ghost" href="#monitor-deals">Monitor deals</a></div>
+</div>
+<div class="scene" id="scene"></div>
+</div></header>
+
+<section class="terms band" aria-label="Prices, delivery, warranty and payment"><div class="wrap">
+<div class="strip">
+<div><b>Prices include HST.</b><span>Nothing added.</span></div>
+<div><b>Free delivery in St. John's, Mount Pearl and Torbay</b>
+<details><summary>Other towns</summary>
+<p>$10 to CBS, Paradise, Portugal Cove, Logy Bay, Middle Cove, Outer Cove, Flatrock, Petty Harbour and Pouch Cove.</p>
+<p>Outside these areas, contact me and we'll arrange something.</p></details></div>
+<div><b>14-day warranty</b><span>Refund, or a swap for the same or closest unit.</span></div>
+<div><b>Pay by cash or e-transfer</b><span>Prices are the total.</span></div>
+</div>
+</div></section>
+
+<section class="band fbwrap" aria-labelledby="fbh"><div class="wrap fb">
+<div><h2 id="fbh">What buyers say</h2></div>
+<div class="slot"><div class="stars" aria-hidden="true"></div><div>Ratings from my Facebook Marketplace buyers will be posted here.</div></div>
+</div></section>
+
+<section class="feat band" aria-labelledby="feath"><div class="wrap">
+<div class="sh"><div><h2 id="feath">Good places to start</h2></div></div>
+<div class="fgrid" id="featured"></div>
+</div></section>
+
+<section class="shop band" id="shop" aria-labelledby="shoph"><div class="wrap">
+<div class="sh"><div><h2 id="shoph">Everything for sale</h2><p>Drawings stand in until real photos are posted. Specs, grade and battery health go up as each unit is tested.</p></div></div>
+<div class="layout">
+<aside class="filters" id="filters" aria-label="Filters">
+<div class="sheethead"><h2>Filters</h2><button type="button" id="fclose" aria-label="Close filters">Close</button></div>
+<div id="fgroups"></div>
+<div class="sheetfoot"><button type="button" class="pri" id="fdone">Show results</button></div>
+</aside>
+<div>
+<div class="tools"><p id="shown" aria-live="polite"></p>
+<label class="sortl" for="sort">Sort<select id="sort"><option value="">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option></select></label></div>
+<div class="chips" id="chips"></div>
+<div id="list"></div>
+<div class="sold-list" id="soldlist" hidden></div>
+</div>
+</div>
+</div></section>
+
+<section class="mon band" id="monitor-deals" aria-labelledby="monh"><div class="wrap">
+<div class="sh"><div><h2 id="monh">Monitors: the more you take, the less each costs</h2><p>Standard 24 inch monitors, Philips and other brands counted together. Better monitors may be priced higher. <a href="#bulk-pricing">Bulk pricing available</a></p></div></div>
+<div class="mgrid">
+<div class="ladder" id="ladder"></div>
+<div class="calc">
+<h3>Work out your price</h3>
+<div class="stepper"><button type="button" id="qm" aria-label="One fewer">−</button><input id="qty" type="number" inputmode="numeric" min="1" value="2" aria-label="How many monitors"><button type="button" id="qp" aria-label="One more">+</button></div>
+<div><div class="tot num" id="qtot"></div><p class="sub" id="qsub"></p></div>
+<a class="btn" href="#mixed-22-to-24-inch-monitors-dell-samsung-asus-benq">See the monitors</a>
+</div>
+</div>
+</div></section>
+
+<section class="band bulk" id="bulk-pricing" aria-labelledby="bulkh"><div class="wrap">
+<div class="bulkbox"><div><h2 id="bulkh">Bulk pricing</h2><p>For offices, schools and resellers: 40 or more monitors at <b>$30 each</b>, HST included. For large orders, contact me and we'll work out the details.</p></div>
+<div class="bulkp"><span class="big num"><sup>$</sup>30</span><span class="small">each, 40 or more</span><button type="button" class="btn pri" data-reveal="phone">Contact Phil</button></div></div>
+</div></section>
+
+<section class="band" id="sets" aria-labelledby="setsh"><div class="wrap">
+<div class="sh"><div><h2 id="setsh">Desktop sets, 10% off</h2><p>A desktop with a monitor costs 10% less than buying each one alone. Every part is still sold on its own too.</p></div></div>
+<div class="bgrid" id="bundles"></div>
+</div></section>
+
+<section class="band deliv" id="delivery" aria-labelledby="delh" style="background:var(--soft)"><div class="wrap">
+<div class="sh"><div><h2 id="delh">Delivery, payment and warranty</h2></div></div>
+<div class="cols">
+<div class="box"><div class="kv">Free</div><h3>Delivery</h3>
+<div class="zone"><span>St. John's</span><span>Mount Pearl</span><span>Torbay</span></div>
+<p><b>$10</b> to these towns:</p>
+<div class="zone paid"><span>CBS</span><span>Paradise</span><span>Portugal Cove</span><span>Logy Bay</span><span>Middle Cove</span><span>Outer Cove</span><span>Flatrock</span><span>Petty Harbour</span><span>Pouch Cove</span></div>
+<p>Outside these areas, contact me and we'll arrange something.</p></div>
+<div class="box"><div class="kv">Cash or e-transfer</div><h3>Payment</h3><p>Pay by cash or e-transfer.</p><p>Prices include HST, with nothing added.</p></div>
+<div class="box"><div class="kv">14 days</div><h3>Warranty</h3><p>If something's wrong within 14 days, you get a refund, or a swap for the same or the closest unit.</p><p>Keep your receipt: it carries the item ID of your unit.</p></div>
+</div>
+</div></section>
+
+<section class="about band" id="about" aria-labelledby="abh"><div class="wrap">
+<div>
+<h2 id="abh">I'm Phil, and I check every one of these myself</h2>
+<p>I'm based in St. John's, with a background in technical support and web development. Each computer gets a hands-on check before it's sold, and what I find goes on its listing: grade, battery health and Windows details.</p>
+<div class="reveal" id="reveal"></div>
+</div>
+<div class="certs">
+<div class="cert"><span>CompTIA</span><b>A+</b><span>Hardware and support</span></div>
+<div class="cert"><span>CompTIA</span><b>Network+</b><span>Networking</span></div>
+<div class="cert"><span>CompTIA</span><b>Security+</b><span>Security</span></div>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap"><span id="updated"></span><span>Phil's Used Computers, St. John's, NL</span></div></footer>
+
+<button type="button" id="mfilter" class="pri" aria-controls="filters">Filter</button>
+<button type="button" id="top" aria-label="Back to top" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M4 10l6-6 6 6"/></svg></button>
+<div class="scrim" id="scrim"></div>
+
+<div class="cbar" role="region" aria-label="Contact"><div class="wrap">
+<div class="who">Call or text Phil<span>Mention the item ID on the listing.</span></div>
+<div class="acts" id="cacts"></div>
+</div></div>
+
+<div class="dv" id="dv" role="dialog" aria-modal="true" aria-labelledby="dvh"><div class="sc" id="dvsc"></div><div class="panel" id="dvp"></div></div>
+
+<script>
+{
+// HOW TO UPDATE
+// One line per unit. status: "available", "pending" or "sold". When a unit sells, set status "sold" and sold to the date, like "2026-12-20".
+// Units with the same model, grade, specs and price are shown together as one listing.
+// grade: "A", "B" or "C". windows: like "Windows 11 Pro, activated". battery: like "86% health".
+// photo: a file published beside this page, like "photos/latitude-7400.jpg". Empty means a drawing is shown.
+// SHOW_UNTESTED: set to false to show only units that have a grade (tested and ready).
+const UPDATED = "December 18, 2026";
+const SHOW_UNTESTED = true;
+const UNITS = [
+{"id":"L1-LT-001","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-002","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-003","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-004","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-005","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-006","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-007","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-008","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-009","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-010","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-011","type":"Laptop","brand":"Dell","model":"Dell Latitude 7400","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":300,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-013","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-014","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-015","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-016","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-017","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-018","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-019","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-020","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-021","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-022","type":"Laptop","brand":"HP","model":"HP EliteBook 840 G5","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"14 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-024","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-025","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-026","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-027","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-028","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-029","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-030","type":"Laptop","brand":"Dell","model":"Dell Latitude 5500","cpu":"Core i5, 8th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":275,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-032","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-033","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-034","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-035","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-036","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-037","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-038","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-039","type":"Laptop","brand":"Dell","model":"Dell Latitude 5510","cpu":"Core i5, 10th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":325,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-041","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-042","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-043","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-044","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-045","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-046","type":"Laptop","brand":"Dell","model":"Dell Latitude 5520","cpu":"Core i5, 11th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":375,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-LT-047","type":"Laptop","brand":"Dell","model":"Dell Latitude E5580","cpu":"Core i5, 7th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":150,"note":"Can't run Windows 11.","photo":"","status":"available","sold":""},
+{"id":"L1-LT-048","type":"Laptop","brand":"Dell","model":"Dell Latitude E5580","cpu":"Core i5, 7th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":150,"note":"Can't run Windows 11.","photo":"","status":"available","sold":""},
+{"id":"L1-LT-049","type":"Laptop","brand":"Dell","model":"Dell Latitude E5580","cpu":"Core i5, 7th gen","ram":"","storage":"","screen":"15.6 inch","windows":"","battery":"","grade":"","price":150,"note":"Can't run Windows 11.","photo":"","status":"available","sold":""},
+{"id":"L1-DT-001","type":"Desktop","brand":"Ciara","model":"Ciara slim desktop","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":75,"note":"Slim horizontal case with DVD drive.","photo":"","status":"available","sold":""},
+{"id":"L1-DT-002","type":"Desktop","brand":"Ciara","model":"Ciara slim desktop","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":75,"note":"Slim horizontal case with DVD drive.","photo":"","status":"available","sold":""},
+{"id":"L1-DT-003","type":"Desktop","brand":"Ciara","model":"Ciara slim desktop","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":75,"note":"Slim horizontal case with DVD drive.","photo":"","status":"available","sold":""},
+{"id":"L1-DT-004","type":"Desktop","brand":"Ciara","model":"Ciara slim desktop","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":75,"note":"Slim horizontal case with DVD drive.","photo":"","status":"available","sold":""},
+{"id":"L1-DT-005","type":"Desktop","brand":"Ciara","model":"Ciara small tower","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":75,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-008","type":"Desktop","brand":"HP","model":"HP EliteDesk 800 SFF (G3 to G5)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":200,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-009","type":"Desktop","brand":"HP","model":"HP Compaq Elite 8300 SFF","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":50,"note":"Older model (3rd gen Intel era).","photo":"","status":"available","sold":""},
+{"id":"L1-DT-010","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-011","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-012","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-013","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-014","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-015","type":"Desktop","brand":"HP","model":"HP ProDesk / EliteDesk 600 or 800 SFF (G1 to G2)","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":125,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-DT-016","type":"Desktop","brand":"HP","model":"HP Z workstation","cpu":"","ram":"","storage":"","screen":"","windows":"","battery":"","grade":"","price":200,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-001","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-002","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-003","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-004","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-005","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-006","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-007","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-008","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-009","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-010","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-011","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-012","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-013","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-014","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-015","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-016","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-017","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-018","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-019","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-020","type":"Monitor","brand":"Philips","model":"Philips B Line 24 inch monitor, boxed","cpu":"","ram":"","storage":"","screen":"23.8 inch, 1920 × 1080","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-021","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-022","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-023","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-024","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-025","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-026","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-027","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-028","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-029","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-030","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-031","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-032","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-033","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-034","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-035","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-036","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-037","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-038","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-039","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-040","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-041","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-042","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-043","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-044","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-045","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-046","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-047","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-048","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-049","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-050","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-051","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-052","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-053","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-054","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-055","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-056","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-057","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-058","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-059","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-060","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-061","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-062","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-063","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-064","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-065","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-066","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-067","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-068","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-069","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-070","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-071","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-072","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-073","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-074","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-075","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-076","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-077","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-078","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-079","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-080","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-081","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-082","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-083","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-084","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""},
+{"id":"L1-MN-085","type":"Monitor","brand":"Mixed brands","model":"Mixed 22 to 24 inch monitors (Dell, Samsung, ASUS, BenQ)","cpu":"","ram":"","storage":"","screen":"22 to 24 inch","windows":"","battery":"","grade":"","price":45,"note":"","photo":"","status":"available","sold":""}
+];
+
+const LADDER = [[1,45],[2,40],[10,35]];
+const BULK = [40,30]; // 40 or more monitors, each
+const SET_OFF = 0.10;
+const CONTACT = { phone: ["1466","567","907"], email: ["ac.hcnylpilihp","sretupmoc"] };
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Math.round(n).toLocaleString("en-CA");
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const rev = s => s.split("").reverse().join("");
+const ORDER = {Laptop:0, Desktop:1, Monitor:2};
+const PL = {Laptop:"laptops", Desktop:"desktops", Monitor:"monitors"};
+
+// ---------- drawings ----------
+const BRAND_SHELL = {Dell:"#2f343d", HP:"#c4c8cf", Ciara:"#262a31", Philips:"#1f2329"};
+let gid = 0;
+function board(inner, w=320, h=240){
+  const g = "b" + (++gid);
+  return `<svg viewBox="0 0 ${w} ${h}" role="img"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--board)"/><stop offset="1" style="stop-color:var(--board2)"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#${g})"/>${inner}</svg>`;
+}
+function screenGrad(id){return `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f7cf0"/><stop offset=".55" stop-color="#1b4fc4"/><stop offset="1" stop-color="#0e2f86"/></linearGradient>`}
+function laptopArt(brand){
+  const sh = BRAND_SHELL[brand] || "#3a3f48", g = "s" + (++gid);
+  const light = brand === "HP";
+  return board(`<defs>${screenGrad(g)}</defs>
+  <ellipse cx="160" cy="204" rx="118" ry="10" fill="#000" opacity=".12"/>
+  <rect x="70" y="34" width="180" height="120" rx="9" fill="${sh}"/>
+  <rect x="78" y="42" width="164" height="104" rx="3" fill="url(#${g})"/>
+  <path d="M78 42h164L150 146H78z" fill="#fff" opacity=".07"/>
+  <rect x="100" y="120" width="120" height="8" rx="4" fill="#fff" opacity=".22"/>
+  <path d="M58 156h204l16 38H42z" fill="${light ? "#d6d9de" : "#3c424c"}"/>
+  <path d="M58 156h204l4 9H54z" fill="#fff" opacity="${light ? ".5" : ".12"}"/>
+  <path d="M74 166h172l7 15H67z" fill="${light ? "#b7bcc4" : "#2a2e35"}"/>
+  <rect x="140" y="184" width="40" height="7" rx="2" fill="${light ? "#bfc3ca" : "#30353d"}"/>
+  <path d="M42 194h236l-4 6H46z" fill="${light ? "#a9aeb6" : "#22262c"}"/>`);
+}
+function desktopArt(brand, tower){
+  const sh = BRAND_SHELL[brand] || "#2e333b";
+  if (tower) return board(`<ellipse cx="160" cy="210" rx="70" ry="9" fill="#000" opacity=".13"/>
+  <path d="M118 40h84l20-14H138z" fill="#4a505a"/><path d="M202 40l20-14v170l-20 14z" fill="#1d2026"/>
+  <rect x="118" y="40" width="84" height="170" rx="3" fill="${sh}"/>
+  <rect x="128" y="52" width="64" height="10" rx="2" fill="#4a505a"/><circle cx="182" cy="190" r="5" fill="#8eaefe"/>
+  ${[0,1,2,3,4].map(i=>`<rect x="132" y="${100+i*12}" width="56" height="4" rx="2" fill="#4a505a"/>`).join("")}`);
+  const light = brand === "HP";
+  return board(`<ellipse cx="160" cy="196" rx="120" ry="9" fill="#000" opacity=".13"/>
+  <path d="M46 92h214l26-18H72z" fill="${light ? "#e1e3e7" : "#4a505a"}"/>
+  <path d="M260 92l26-18v86l-26 28z" fill="${light ? "#9ea3ab" : "#1d2026"}"/>
+  <rect x="46" y="92" width="214" height="96" rx="4" fill="${light ? "#c9cdd3" : sh}"/>
+  <rect x="58" y="104" width="70" height="12" rx="2" fill="${light ? "#a4a9b1" : "#4a505a"}"/>
+  ${[0,1,2,3,4,5,6].map(i=>`<rect x="${150+i*14}" y="108" width="6" height="64" rx="3" fill="${light ? "#aeb3ba" : "#3a3f48"}"/>`).join("")}
+  <circle cx="72" cy="168" r="7" fill="#8eaefe"/><rect x="88" y="164" width="34" height="8" rx="2" fill="${light ? "#a4a9b1" : "#4a505a"}"/>`);
+}
+function monitorArt(brand){
+  const g = "s" + (++gid);
+  return board(`<defs>${screenGrad(g)}</defs>
+  <ellipse cx="160" cy="210" rx="74" ry="8" fill="#000" opacity=".13"/>
+  <rect x="146" y="150" width="28" height="48" fill="#2a2e35"/>
+  <path d="M110 198h100l8 10H102z" fill="#30353d"/>
+  <rect x="36" y="22" width="248" height="146" rx="6" fill="#1f2329"/>
+  <rect x="42" y="28" width="236" height="128" rx="2" fill="url(#${g})"/>
+  <path d="M42 28h236L170 156H42z" fill="#fff" opacity=".07"/>
+  <rect x="36" y="156" width="248" height="12" fill="#2a2e35"/>
+  <circle cx="160" cy="162" r="2.5" fill="#8eaefe"/>`);
+}
+function art(l){ return l.type === "Laptop" ? laptopArt(l.brand) : l.type === "Monitor" ? monitorArt(l.brand) : desktopArt(l.brand, /tower|workstation/i.test(l.model)); }
+function pic(l){ return l.photo ? `<img src="${esc(l.photo)}" alt="${esc(l.model)}" style="width:100%;height:100%;object-fit:cover;display:block">` : art(l).replace('role="img"', `role="img" aria-label="Drawing of a ${esc(l.type.toLowerCase())}"`); }
+
+// hero scene
+$("scene").innerHTML = `<svg viewBox="0 0 640 430" role="img" aria-label="Drawing of a monitor, a desktop, an open laptop and a stack of laptops on a desk">
+<defs>${screenGrad("hs1")}${screenGrad("hs2")}<linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf6"/><stop offset="1" stop-color="#c9d1e4"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff" stop-opacity=".18"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="330" cy="150" rx="300" ry="170" fill="url(#glow)"/>
+<rect x="150" y="40" width="330" height="200" rx="8" fill="#14171d"/>
+<rect x="158" y="48" width="314" height="178" rx="3" fill="url(#hs1)"/>
+<path d="M158 48h314L320 226H158z" fill="#fff" opacity=".08"/>
+<rect x="190" y="80" width="120" height="70" rx="6" fill="#fff" opacity=".9"/><rect x="200" y="92" width="70" height="8" rx="4" fill="#1747b5"/><rect x="200" y="108" width="96" height="6" rx="3" fill="#c3cde6"/><rect x="200" y="120" width="80" height="6" rx="3" fill="#c3cde6"/><rect x="200" y="134" width="44" height="8" rx="4" fill="#1747b5"/>
+<rect x="150" y="226" width="330" height="14" fill="#22262d"/>
+<rect x="298" y="240" width="34" height="58" fill="#2a2e35"/><path d="M262 298h106l10 12H252z" fill="#30353d"/>
+<path d="M0 310h640v120H0z" fill="url(#desk)"/>
+<path d="M0 310h640v6H0z" fill="#fff" opacity=".6"/>
+<path d="M500 210h104l18-12H518z" fill="#545b66"/><path d="M604 210l18-12v92l-18 14z" fill="#1d2026"/>
+<rect x="500" y="210" width="104" height="94" rx="3" fill="#c9cdd3"/>
+${[0,1,2,3,4].map(i=>`<rect x="${552+i*9}" y="222" width="4" height="64" rx="2" fill="#a9aeb6"/>`).join("")}<circle cx="516" cy="290" r="5" fill="#1747b5"/><rect x="510" y="222" width="34" height="8" rx="2" fill="#a4a9b1"/>
+<ellipse cx="552" cy="312" rx="62" ry="6" fill="#000" opacity=".14"/>
+<g><ellipse cx="110" cy="390" rx="110" ry="10" fill="#000" opacity=".16"/>
+<path d="M14 360h190l12 24H2z" fill="#2f343d"/><path d="M2 384h214v8H2z" fill="#1d2026"/>
+<path d="M22 340h176l10 20H12z" fill="#c4c8cf"/><path d="M12 360h196v6H12z" fill="#9ea3ab"/>
+<path d="M30 320h160l9 20H21z" fill="#3c424c"/><path d="M21 340h178v5H21z" fill="#22262c"/>
+<path d="M30 320h160l2 4H28z" fill="#fff" opacity=".15"/></g>
+<g><ellipse cx="420" cy="402" rx="140" ry="11" fill="#000" opacity=".16"/>
+<rect x="318" y="236" width="204" height="128" rx="9" fill="#2f343d"/>
+<rect x="326" y="244" width="188" height="112" rx="3" fill="url(#hs2)"/>
+<path d="M326 244h188L410 356H326z" fill="#fff" opacity=".08"/>
+<path d="M304 364h232l18 34H286z" fill="#3c424c"/><path d="M304 364h232l4 8H300z" fill="#fff" opacity=".12"/>
+<path d="M318 374h204l8 14H310z" fill="#2a2e35"/><path d="M286 398h268l-4 6H290z" fill="#22262c"/></g>
+</svg>`;
+document.querySelector(".fb .stars").innerHTML = Array(5).fill('<svg viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>').join("");
+
+// ---------- listings ----------
+const live = UNITS.filter(u => SHOW_UNTESTED || u.grade || u.status === "sold");
+const KEYS = ["type","brand","model","cpu","ram","storage","screen","windows","battery","grade","price","note","photo"];
+const groups = [];
+{ const m = new Map();
+  live.forEach(u => { const k = KEYS.map(x => u[x]).join("|");
+    if (!m.has(k)) { const l = {...u, units:[]}; m.set(k, l); groups.push(l); }
+    m.get(k).units.push(u); });
+  const used = {};
+  groups.forEach(l => { let s = slug(l.model) + (l.grade ? "-grade-" + l.grade.toLowerCase() : "");
+    if (used[s]) s += "-" + (++used[s]); else used[s] = 1;
+    l.slug = s; l.avail = l.units.filter(u => u.status === "available").length;
+    l.pend = l.units.filter(u => u.status === "pending").length;
+    l.sizeKey = (l.screen || "").split(",")[0];
+    l.w11 = /^Windows 11/i.test(l.windows); });
+}
+const bySlug = Object.fromEntries(groups.map(l => [l.slug, l]));
+const SPEC = {
+  Laptop: [["Processor","cpu"],["Memory","ram"],["Storage","storage"],["Screen","screen"],["Windows","windows"],["Battery","battery"]],
+  Desktop: [["Processor","cpu"],["Memory","ram"],["Storage","storage"],["Windows","windows"]],
+  Monitor: [["Screen","screen"]]
+};
+function specs(l){
+  const have = SPEC[l.type].filter(([,k]) => l[k]);
+  const miss = SPEC[l.type].filter(([,k]) => !l[k]).map(([n]) => n === "Windows" ? n : n.toLowerCase());
+  let h = `<dl class="specs">${have.map(([n,k]) => `<dt>${n}</dt><dd>${esc(l[k])}${k==="cpu" && !l.ram ? " (typical for this model)" : ""}</dd>`).join("")}${l.type==="Laptop" ? `<dt>Charger</dt><dd>Included</dd>` : ""}</dl>`;
+  if (miss.length) h += `<p class="after">${miss.join(", ").replace(/^./, c => c.toUpperCase()).replace(/, ([^,]*)$/, " and $1")}: posted after testing.</p>`;
+  return h;
+}
+function tags(l){
+  let t = "";
+  if (l.avail) t += `<span class="tag av">${l.avail} available</span>`;
+  else if (l.pend) t += `<span class="tag">Sale pending</span>`;
+  else t += `<span class="tag sold">Sold</span>`;
+  t += l.grade ? `<span class="tag">Grade ${esc(l.grade)}</span>` : `<span class="tag test">Being tested</span>`;
+  return t;
+}
+const priceHTML = p => `<span class="big num"><sup>$</sup>${Math.round(p)}</span>`;
+function row(l){
+  const gone = !l.avail;
+  return `<article class="item${gone ? " gone" : ""}">
+  <a class="thumb" href="#${l.slug}" tabindex="-1" aria-hidden="true">${pic(l)}</a>
+  <div class="info"><div class="head"><h3><a href="#${l.slug}">${esc(l.model)}</a></h3><div class="meta">${tags(l)}</div></div>
+  <div class="body">${specs(l)}${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}</div></div>
+  <div class="buy"><div class="pp">${priceHTML(l.price)}<span class="small">${l.type==="Monitor" ? "each, or <b>$35 each</b> for 10 or more. <a href='#bulk-pricing'>Bulk pricing available</a>" : "<b>14-day warranty</b>, HST included"}</span></div>
+  ${gone ? "" : `<button type="button" class="btn pri" data-text="${l.slug}">Text about this</button>`}<a class="btn" href="#${l.slug}">Details</a></div>
+  </article>`;
+}
+
+// ---------- filters ----------
+const PRICES = [["Under $100",0,100],["$100 to $199",100,200],["$200 to $299",200,300],["$300 and up",300,1e9]];
+const FACETS = [
+  {id:"type", name:"Type", val:l => l.type, label:v => ({Laptop:"Laptops",Desktop:"Desktops",Monitor:"Monitors"})[v], order:v => ORDER[v]},
+  {id:"brand", name:"Brand", val:l => l.brand},
+  {id:"price", name:"Price", val:l => (PRICES.find(p => l.price >= p[1] && l.price < p[2]) || [""])[0], order:v => PRICES.findIndex(p => p[0] === v)},
+  {id:"size", name:"Screen size", val:l => l.sizeKey, order:v => parseFloat(v)},
+  {id:"ram", name:"Memory", val:l => l.ram, order:v => parseFloat(v), later:"Shows once memory is checked on each unit."},
+  {id:"w11", name:"Windows 11", val:l => l.w11 ? "Windows 11 ready" : "", later:"Shows once Windows is checked on each unit."}
+];
+const sel = Object.fromEntries(FACETS.map(f => [f.id, new Set()]));
+const match = (l, skip) => FACETS.every(f => f.id === skip || !sel[f.id].size || sel[f.id].has(f.val(l)));
+function drawFilters(){
+  $("fgroups").innerHTML = FACETS.map(f => {
+    const vals = [...new Set(groups.map(f.val).filter(Boolean))].sort((a,b) => f.order ? f.order(a) - f.order(b) : a.localeCompare(b));
+    if (!vals.length) return `<div class="fg"><h3>${f.name}</h3><p class="later">${f.later}</p></div>`;
+    return `<div class="fg"><h3>${f.name}</h3>${vals.map((v,i) => {
+      const n = groups.filter(l => f.val(l) === v && match(l, f.id)).reduce((s,l) => s + l.avail, 0);
+      const id = `f-${f.id}-${i}`;
+      return `<label class="opt${n ? "" : " zero"}" for="${id}"><input type="checkbox" id="${id}" data-f="${f.id}" data-v="${esc(v)}"${sel[f.id].has(v) ? " checked" : ""}><span>${esc(f.label ? f.label(v) : v)}</span><em>${n}</em></label>`;
+    }).join("")}</div>`;
+  }).join("");
+}
+function drawChips(){
+  const c = [];
+  FACETS.forEach(f => sel[f.id].forEach(v => c.push(`<button type="button" class="chip" data-f="${f.id}" data-v="${esc(v)}" aria-label="Remove ${esc(v)}">${esc(f.label ? f.label(v) : v)}<svg viewBox="0 0 14 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>`)));
+  if (c.length > 1) c.push(`<button type="button" class="chip clear" id="clearall">Clear all</button>`);
+  $("chips").innerHTML = c.join("");
+}
+function drawList(){
+  let ls = groups.filter(l => match(l) && (l.avail || l.pend));
+  const s = $("sort").value;
+  ls.sort((a,b) => s === "lo" ? a.price - b.price : s === "hi" ? b.price - a.price : ORDER[a.type] - ORDER[b.type] || b.price - a.price);
+  const units = ls.reduce((n,l) => n + l.avail, 0);
+  $("shown").innerHTML = `<b>${units}</b> ${units === 1 ? "item" : "items"} in <b>${ls.length}</b> ${ls.length === 1 ? "listing" : "listings"}`;
+  $("list").innerHTML = ls.length ? ls.map(row).join("") : `<div class="empty">Nothing matches these filters. <button type="button" id="clear2">Clear filters</button></div>`;
+  const n = FACETS.reduce((s,f) => s + sel[f.id].size, 0);
+  $("mfilter").textContent = n ? `Filter (${n})` : "Filter";
+  $("fdone").textContent = `Show ${units} ${units === 1 ? "item" : "items"}`;
+}
+function refresh(){ drawFilters(); drawChips(); drawList(); }
+
+// recently sold
+{ const sold = live.filter(u => u.status === "sold").sort((a,b) => (b.sold || "").localeCompare(a.sold || "")).slice(0,6);
+  if (sold.length) { $("soldlist").hidden = false;
+    $("soldlist").innerHTML = `<h3>Recently sold</h3><ul>${sold.map(u => `<li><span>${esc(u.model)} <span class="small">${esc(u.id)}</span></span><span class="tag sold">Sold</span></li>`).join("")}</ul>`; } }
+
+// counts in hero
+{ const c = t => live.filter(u => u.type === t && u.status === "available").length;
+  $("counts").innerHTML = ["Laptop","Desktop","Monitor"].map(t => `<a href="#${PL[t]}"><b class="num">${c(t)}</b><span>${PL[t]}</span></a>`).join(""); }
+
+// featured
+{ const pick = (m) => groups.find(l => l.model === m && l.avail);
+  const mon = groups.find(l => l.type === "Monitor" && l.brand === "Philips" && l.avail) || groups.find(l => l.type === "Monitor" && l.avail);
+  const desk = pick("HP EliteDesk 800 SFF (G3 to G5)") || groups.find(l => l.type === "Desktop" && l.avail);
+  const f = [];
+  const a = pick("Dell Latitude 5520"); if (a) f.push({l:a, h:a.model, p:"11th gen Intel, the newest laptops in this lot.", pr:priceHTML(a.price)});
+  const b = pick("Dell Latitude 7400"); if (b) f.push({l:b, h:b.model, p:"14 inch, from Dell's premium 7000 line.", pr:priceHTML(b.price)});
+  if (desk && mon) { const full = desk.price + mon.price, now = Math.round(full * (1 - SET_OFF) / 5) * 5;
+    f.push({l:desk, h:"Desktop and monitor set", p:`${desk.model.replace(/ \(.*\)/,"")} with a 24 inch monitor, 10% off together.`, pr:`${priceHTML(now)}<span class="was">${money(full)}</span>`, href:"#sets", art:desktopArt(desk.brand)}); }
+  if (mon) f.push({l:mon, h:"24 inch monitors", p:"Boxed Philips monitors. Take more, pay less.", pr:`${priceHTML(LADDER.at(-1)[1])} <small>each for 10 or more</small>`, href:"#monitor-deals"});
+  $("featured").innerHTML = f.map(x => `<a class="fcard" href="${x.href || "#" + x.l.slug}"><span class="pic">${x.art || pic(x.l)}</span><span class="tx"><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p><span class="pr">${x.pr}</span></span></a>`).join(""); }
+
+// monitor ladder
+const monStock = () => groups.filter(l => l.type === "Monitor").reduce((s,l) => s + l.avail, 0);
+const each = q => { let p = LADDER[0][1]; LADDER.forEach(([n,v]) => { if (q >= n) p = v; }); return p; };
+function drawLadder(){
+  const max = Math.max(1, monStock());
+  let q = Math.max(1, Math.min(max, parseInt($("qty").value) || 1));
+  $("qty").max = max;
+  if (String(q) !== $("qty").value) $("qty").value = q;
+  const top = LADDER[0][1];
+  $("ladder").innerHTML = LADDER.map(([n,v], i) => { const nx = LADDER[i+1];
+    const lab = n === 1 ? "1 monitor" : nx ? `${n} to ${nx[0]-1}` : `${n} or more`;
+    const on = q >= n && (!nx || q < nx[0]);
+    return `<div class="rung${on ? " on" : ""}"><span class="q">${lab}</span><span class="track"><span class="fill" style="display:block;width:${(v/top*100).toFixed(0)}%"></span></span><span class="p num">${money(v)}<small>each</small></span></div>`; }).join("")
+    + `<p class="small">${max} monitors in stock. <a href="#bulk-pricing">Bulk pricing available</a></p>`;
+  const e = each(q);
+  $("qtot").textContent = money(q * e);
+  $("qsub").textContent = `${q} ${q === 1 ? "monitor" : "monitors"} at ${money(e)} each, HST included.` + (q < LADDER.at(-1)[0] ? ` Take ${LADDER.find(([n]) => n > q)[0]} or more for ${money(each(LADDER.find(([n]) => n > q)[0]))} each.` : q >= BULK[0] ? " Buying this many? See bulk pricing below." : "");
+}
+$("qm").addEventListener("click", () => { $("qty").value = (parseInt($("qty").value) || 1) - 1; drawLadder(); });
+$("qp").addEventListener("click", () => { $("qty").value = (parseInt($("qty").value) || 0) + 1; drawLadder(); });
+$("qty").addEventListener("input", drawLadder);
+
+// bundles
+{ const mon = groups.find(l => l.type === "Monitor" && l.brand === "Philips" && l.avail) || groups.find(l => l.type === "Monitor" && l.avail);
+  const desks = groups.filter(l => l.type === "Desktop" && l.avail).sort((a,b) => b.price - a.price);
+  $("bundles").innerHTML = mon ? desks.map(d => { const full = d.price + mon.price, now = Math.round(full * (1 - SET_OFF) / 5) * 5;
+    return `<article class="bundle"><div class="pics">${desktopArt(d.brand, /tower|workstation/i.test(d.model))}${monitorArt(mon.brand)}</div>
+    <div class="tx"><h3>${esc(d.model)} with a 24 inch monitor</h3>
+    <ul><li><span>${esc(d.model)}</span><span class="num">${money(d.price)}</span></li><li><span>24 inch monitor</span><span class="num">${money(mon.price)}</span></li></ul>
+    <div class="pr">${priceHTML(now)}<span class="was small" style="text-decoration:line-through">${money(full)}</span></div>
+    <button type="button" class="btn pri" data-text="${d.slug}" data-set="1">Text about this set</button></div></article>`; }).join("") : "";
+}
+
+// ---------- contact (assembled only on tap) ----------
+let shownC = false;
+const phone = () => { const [a,b,c] = CONTACT.phone.map(rev).reverse(); return {txt:`${a}-${b}-${c}`, tel:`+1${a}${b}${c}`}; };
+const email = () => CONTACT.email.length ? CONTACT.email.map(rev).reverse().join("@") : "";
+function msgFor(l, set){ const ids = l.units.filter(u => u.status === "available").slice(0,1).map(u => u.id).join("");
+  return set ? `Hi Phil, is the ${l.model} with a monitor still available? (${ids})` : `Hi Phil, is the ${l.model} still available? (${ids})`; }
+function contactHTML(where){
+  if (!shownC) return `<button type="button" class="${where==="bar" ? "pri" : ""}" data-reveal="phone">${where==="bar" ? "Show phone" : "Show phone number"}</button>` + (CONTACT.email.length ? `<button type="button" data-reveal="email">${where==="bar" ? "Email" : "Show email address"}</button>` : "");
+  const p = phone(), e = email();
+  return `<span class="shown"><a class="val" href="tel:${p.tel}">${p.txt}</a><a class="btn pri" href="tel:${p.tel}">Call</a><a class="btn" href="sms:${p.tel}">Text</a>${e ? `<a class="btn" href="mailto:${e}">${where==="bar" ? "Email" : e}</a>` : ""}</span>`;
+}
+function drawContact(){ document.querySelector(".cbar").classList.toggle("rev", shownC); $("cacts").innerHTML = contactHTML("bar"); $("reveal").innerHTML = contactHTML("about"); }
+function reveal(){ shownC = true; drawContact(); document.querySelectorAll("[data-text]").forEach(b => textify(b)); }
+function textify(b){
+  const l = bySlug[b.dataset.text]; if (!l || !shownC) return;
+  const p = phone(), m = msgFor(l, b.dataset.set);
+  const a = document.createElement("a"); a.className = b.className; a.href = `sms:${p.tel}?&body=${encodeURIComponent(m)}`;
+  a.textContent = `Text ${p.txt}`; a.title = m; b.replaceWith(a);
+}
+
+// ---------- detail view ----------
+let lastY = 0, openSlug = "";
+function similar(l){ return groups.filter(x => x !== l && x.type === l.type && x.avail).sort((a,b) => Math.abs(a.price - l.price) - Math.abs(b.price - l.price)).slice(0,3); }
+function openDetail(s){
+  const l = bySlug[s]; if (!l) return;
+  if (!openSlug) lastY = scrollY;
+  openSlug = s;
+  const gone = !l.avail;
+  $("dvp").innerHTML = `<div class="ph">${pic(l)}<button type="button" class="x" id="dvx" aria-label="Close">✕</button></div>
+  <div class="in">
+  ${gone ? `<div class="soldnote">${l.pend ? "Sale pending on this one." : "This one has sold."} Similar listings are below.</div>` : ""}
+  <div><h2 id="dvh">${esc(l.model)}</h2><div class="meta">${tags(l)}</div></div>
+  <div class="pp">${priceHTML(l.price)}<span class="small"><b>14-day warranty</b><br>Prices include HST. Free delivery in St. John's, Mount Pearl and Torbay.</span></div>
+  ${l.type === "Monitor" ? `<p class="small">2 or more: $40 each. 10 or more: $35 each. <a href="#monitor-deals" data-close="1">Work out a price</a> or see bulk pricing.</p>` : ""}
+  ${gone ? "" : `<div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn pri" data-text="${l.slug}">Text about this</button><button type="button" class="btn" data-reveal="phone">Call</button></div>`}
+  ${specs(l)}${l.note ? `<p class="note">${esc(l.note)}</p>` : ""}
+  <div><p class="small" style="margin:0 0 6px">Item IDs in this listing</p><div class="ids">${l.units.map(u => `<span class="${u.status === "sold" ? "s" : ""}">${esc(u.id)}</span>`).join("")}</div></div>
+  ${similar(l).length ? `<div class="sim"><h3>Similar</h3>${similar(l).map(x => `<a href="#${x.slug}">${pic(x)}<span>${esc(x.model)}</span><b class="num">${money(x.price)}</b></a>`).join("")}</div>` : ""}
+  </div>`;
+  if (shownC) $("dvp").querySelectorAll("[data-text]").forEach(textify);
+  $("dv").classList.add("on"); document.body.classList.add("lock"); $("dvp").scrollTop = 0;
+  $("dvx").focus({preventScroll:true});
+}
+function closeDetail(keepHash){
+  if (!openSlug) return;
+  openSlug = ""; $("dv").classList.remove("on"); document.body.classList.remove("lock");
+  if (!keepHash) history.replaceState(null, "", location.pathname + location.search);
+  document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, lastY); document.documentElement.style.scrollBehavior = "";
+}
+
+// ---------- routing ----------
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (bySlug[h]) { openDetail(h); return; }
+  if (openSlug) closeDetail(true);
+  const t = {laptops:"Laptop", desktops:"Desktop", monitors:"Monitor"}[h];
+  if (t) { sel.type.clear(); sel.type.add(t); refresh(); document.documentElement.style.scrollBehavior = "auto"; $("shop").scrollIntoView(); document.documentElement.style.scrollBehavior = ""; }
+}
+addEventListener("hashchange", route);
+
+// ---------- events ----------
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.reveal) { reveal(); return; }
+  if (t.dataset.text) { reveal(); return; }
+  if (t.id === "dvx" || t.dataset.close) { closeDetail(); if (t.dataset.close) location.hash = "monitor-deals"; return; }
+  if (t.classList.contains("chip") && t.dataset.f) { sel[t.dataset.f].delete(t.dataset.v); refresh(); return; }
+  if (t.id === "clearall" || t.id === "clear2") { FACETS.forEach(f => sel[f.id].clear()); refresh(); return; }
+});
+$("dvsc").addEventListener("click", () => closeDetail());
+addEventListener("keydown", e => { if (e.key === "Escape") { if (openSlug) closeDetail(); sheet(false); } });
+$("fgroups").addEventListener("change", e => { const i = e.target; if (!i.dataset.f) return;
+  i.checked ? sel[i.dataset.f].add(i.dataset.v) : sel[i.dataset.f].delete(i.dataset.v); refresh(); });
+$("sort").addEventListener("change", drawList);
+function sheet(on){ $("filters").classList.toggle("open", on); $("scrim").classList.toggle("on", on); document.body.classList.toggle("lock", on || !!openSlug); }
+$("mfilter").addEventListener("click", () => sheet(true));
+$("fclose").addEventListener("click", () => sheet(false));
+$("fdone").addEventListener("click", () => { sheet(false); $("shop").scrollIntoView(); });
+$("scrim").addEventListener("click", () => sheet(false));
+$("top").addEventListener("click", () => scrollTo({top:0}));
+{ let shopOn = false;
+  if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { shopOn = es[0].isIntersecting; $("mfilter").hidden = !shopOn; });
+    io.observe($("shop")); }
+  const onScroll = () => { $("top").hidden = scrollY < 900; };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll(); $("mfilter").hidden = "IntersectionObserver" in window; }
+
+// theme
+{ const root = document.documentElement, btn = $("mode");
+  const set = d => { root.classList.toggle("dark", d); btn.textContent = d ? "Light mode" : "Dark mode"; btn.setAttribute("aria-pressed", d); };
+  set(root.classList.contains("dark"));
+  btn.addEventListener("click", () => { const d = !root.classList.contains("dark"); set(d); try { localStorage.setItem("mode", d ? "dark" : "light"); } catch(e){} }); }
+
+// export
+addEventListener("claude:export", e => e.detail.setRows("#list", groups.map(l => ({
+  Listing: l.model, Type: l.type, Brand: l.brand, Grade: l.grade || "Being tested", Available: l.avail, Price: money(l.price),
+  Processor: l.cpu, Memory: l.ram, Storage: l.storage, Screen: l.screen, Windows: l.windows, Battery: l.battery, Note: l.note,
+  "Item IDs": l.units.map(u => u.id + (u.status === "sold" ? " (sold)" : "")).join(", "), Link: "#" + l.slug }))));
+
+$("updated").textContent = "Updated " + UPDATED;
+refresh(); drawLadder(); drawContact(); route();
+}
+</script>
+</body>
+</html>
