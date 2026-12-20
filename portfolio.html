@@ -1,99 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portfolio | Philip Lynch</title>
-  <meta name="description" content="Portfolio and technical work for Philip Lynch." />
-  <link rel="stylesheet" href="/css/styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio | Philip Lynch</title>
+<meta name="claude:search" content="Personal website and portfolio of an IT support specialist, with certifications, resume and project write-ups. White pages with a deep blue header, a staff ID card picture and a light and dark mode switch. Also known as a resume site or personal portfolio.">
+<meta name="description" content="Projects by Philip Lynch: refurbishing a surplus computer lot, moving a store to Shopify, websites and more.">
+<link rel="canonical" href="https://philiplynch.ca/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio | Philip Lynch">
+<meta property="og:description" content="Projects by Philip Lynch: refurbishing a surplus computer lot, moving a store to Shopify, websites and more.">
+<meta property="og:url" content="https://philiplynch.ca/portfolio.html">
+<meta property="og:image" content="https://philiplynch.ca/img/phil.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#123b9c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(localStorage.getItem("mode")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
 </head>
 <body>
-  <a class="skip-link" href="#content">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bar"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Philip Lynch, home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="var(--acc)"/><text x="20" y="26.5" text-anchor="middle" font-family="Figtree,system-ui,sans-serif" font-weight="800" font-size="17" letter-spacing="-.5" fill="var(--on)">PL</text></svg>Philip Lynch</a>
+<nav class="nav" aria-label="Main">
+<a href="index.html">Home</a><a href="resume.html">Resume</a><a href="portfolio.html">Portfolio</a><a href="computers/">Used computers</a>
+</nav>
+<button type="button" id="mode" aria-pressed="false"><svg class="sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M10 6.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM10 1.5v2M10 16.5v2M1.5 10h2M16.5 10h2M4 4l1.4 1.4M14.6 14.6L16 16M4 16l1.4-1.4M14.6 5.4L16 4"/></svg><svg class="moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 12.5A7 7 0 017.5 3.5a7 7 0 109 9z"/></svg><span>Dark mode</span></button>
+</div></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <a href="/index.html" aria-label="Go to homepage">
-          <strong>Philip Lynch</strong>
-        </a>
-        <span>IT Support / Service Desk · St. John’s, NL</span>
-      </div>
-
-      <nav class="nav" aria-label="Primary navigation">
-        <a data-nav href="/index.html">Home</a>
-        <a data-nav href="/resume.html">Resume</a>
-        <a data-nav href="/portfolio.html">Portfolio</a>
-        <a data-nav href="/computers/">Used Computers</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="content" class="container">
-    <section class="card">
-      <h1 style="margin:0 0 0.4rem;">Portfolio</h1>
-      <p class="muted" style="margin:0;">
-        A selection of technical work, experiments, and projects. This page is designed to grow over time.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href="/menu/">JavaScript Projects ( /menu/ )</a>
-      </div>
-    </section>
-
-    <section class="section grid-2">
-      <div class="card">
-        <h2>Featured Projects</h2>
-        <p class="muted" style="margin-top:0;">
-          Add 2–6 “highlight” cards here over time (project, what you did, what you learned, link).
-        </p>
-
-        <div class="job" style="margin-top:0.9rem;">
-          <div class="job-head">
-            <strong>Project Placeholder</strong>
-            <span class="job-meta">JavaScript · HTML/CSS</span>
-          </div>
-          <p style="margin:0.55rem 0 0;">
-            Short description. What problem it solves, what technologies you used, and what’s noteworthy.
-          </p>
-        </div>
-
-        <div class="job">
-          <div class="job-head">
-            <strong>Home Lab Placeholder</strong>
-            <span class="job-meta">Windows · Networking</span>
-          </div>
-          <p style="margin:0.55rem 0 0;">
-            Example: account management, troubleshooting scenarios, documentation, or network setup notes.
-          </p>
-        </div>
-      </div>
-
-      <aside class="card">
-        <h2>What recruiters can expect</h2>
-        <ul>
-          <li>Clear write-ups: problem → steps → outcome</li>
-          <li>Practical troubleshooting examples</li>
-          <li>Lightweight, readable documentation</li>
-        </ul>
-
-        <hr class="sep" />
-
-        <h2>Contact</h2>
-        <dl class="kv">
-          <dt>Email</dt>
-          <dd><a href="mailto:phlynch+website@gmail.com">phlynch+website@gmail.com</a></dd>
-          <dt>LinkedIn</dt>
-          <dd><a href="https://www.linkedin.com/in/philiplynch-ca/" target="_blank" rel="noopener">linkedin.com/in/philiplynch-ca</a></dd>
-        </dl>
-      </aside>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      © <span data-year></span> Philip Lynch · philiplynch.ca
-    </div>
-  </footer>
-
-  <script src="/js/main.js"></script>
+<main id="main">
+<header class="ph band"><svg class="net" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="#7fa2ff" stroke-opacity=".35" stroke-width="1.5"><line x1="663" y1="154" x2="812" y2="50"/><line x1="663" y1="154" x2="492" y2="92"/><line x1="808" y1="666" x2="748" y2="596"/><line x1="808" y1="666" x2="631" y2="573"/><line x1="98" y1="74" x2="253" y2="228"/><line x1="98" y1="74" x2="370" y2="105"/><line x1="1097" y1="96" x2="1140" y2="136"/><line x1="1097" y1="96" x2="1193" y2="63"/><line x1="748" y1="596" x2="631" y2="573"/><line x1="118" y1="519" x2="121" y2="579"/><line x1="118" y1="519" x2="199" y2="560"/><line x1="439" y1="38" x2="452" y2="47"/><line x1="439" y1="38" x2="492" y2="92"/><line x1="176" y1="444" x2="118" y2="519"/><line x1="176" y1="444" x2="199" y2="560"/><line x1="856" y1="71" x2="812" y2="50"/><line x1="856" y1="71" x2="663" y2="154"/><line x1="492" y1="92" x2="452" y2="47"/><line x1="1128" y1="434" x2="1191" y2="584"/><line x1="1128" y1="434" x2="1181" y2="599"/><line x1="121" y1="579" x2="199" y2="560"/><line x1="253" y1="228" x2="370" y2="105"/><line x1="253" y1="228" x2="384" y2="381"/><line x1="1193" y1="63" x2="1140" y2="136"/><line x1="1181" y1="599" x2="1191" y2="584"/><line x1="593" y1="429" x2="631" y2="573"/><line x1="593" y1="429" x2="384" y2="381"/><line x1="295" y1="553" x2="241" y2="584"/><line x1="295" y1="553" x2="199" y2="560"/><line x1="241" y1="584" x2="199" y2="560"/><line x1="370" y1="105" x2="439" y2="38"/><line x1="370" y1="105" x2="452" y2="47"/><line x1="384" y1="381" x2="295" y2="553"/></g><g fill="#9db8ff"><circle cx="663" cy="154" r="3" fill-opacity="0.8"/><circle cx="808" cy="666" r="3" fill-opacity="0.8"/><circle cx="98" cy="74" r="4" fill-opacity="0.6"/><circle cx="1097" cy="96" r="7" fill-opacity="0.6"/><circle cx="748" cy="596" r="7" fill-opacity="0.8"/><circle cx="118" cy="519" r="7" fill-opacity="0.6"/><circle cx="439" cy="38" r="5" fill-opacity="0.4"/><circle cx="176" cy="444" r="4" fill-opacity="0.8"/><circle cx="856" cy="71" r="4" fill-opacity="0.4"/><circle cx="492" cy="92" r="5" fill-opacity="0.8"/><circle cx="1128" cy="434" r="7" fill-opacity="0.6"/><circle cx="121" cy="579" r="7" fill-opacity="0.6"/><circle cx="253" cy="228" r="3" fill-opacity="0.4"/><circle cx="1193" cy="63" r="7" fill-opacity="0.4"/><circle cx="1181" cy="599" r="5" fill-opacity="0.4"/><circle cx="812" cy="50" r="7" fill-opacity="0.6"/><circle cx="452" cy="47" r="3" fill-opacity="0.8"/><circle cx="1140" cy="136" r="3" fill-opacity="0.8"/><circle cx="593" cy="429" r="5" fill-opacity="0.6"/><circle cx="295" cy="553" r="5" fill-opacity="0.8"/><circle cx="241" cy="584" r="7" fill-opacity="0.8"/><circle cx="631" cy="573" r="7" fill-opacity="0.4"/><circle cx="370" cy="105" r="3" fill-opacity="0.6"/><circle cx="1191" cy="584" r="7" fill-opacity="0.8"/><circle cx="384" cy="381" r="3" fill-opacity="0.4"/><circle cx="199" cy="560" r="5" fill-opacity="0.8"/></g></svg><div class="wrap">
+<h1>Portfolio</h1>
+<p>Real technical work I've done, what I did in each and how it turned out.</p>
+</div></header>
+<div class="band"><div class="wrap cases">
+<article class="case" id="computers"><div class="art"><svg viewBox="0 0 320 180" role="img" aria-label="A stack of refurbished laptops beside an open laptop with a check mark and a grade A tag">
+<rect width="320" height="180" fill="var(--tint)"/>
+<rect x="0" y="146" width="320" height="34" fill="var(--acc)" opacity=".12"/>
+<ellipse cx="96" cy="150" rx="70" ry="7" fill="#0b1a40" opacity=".15"/>
+<g><rect x="34" y="124" width="124" height="20" rx="5" fill="#9aa4b8"/><rect x="34" y="124" width="124" height="6" rx="3" fill="#c4cbd8"/></g>
+<g><rect x="40" y="104" width="114" height="20" rx="5" fill="#6f7a90"/><rect x="40" y="104" width="114" height="6" rx="3" fill="#97a1b5"/></g>
+<g><rect x="30" y="84" width="128" height="20" rx="5" fill="#3d4659"/><rect x="30" y="84" width="128" height="6" rx="3" fill="#5c667c"/></g>
+<rect x="150" y="128" width="34" height="14" rx="4" fill="var(--card)" stroke="var(--line)"/><text x="167" y="138.5" text-anchor="middle" font-size="9" font-weight="700" fill="var(--mute)" font-family="Figtree,sans-serif">LT-014</text>
+<ellipse cx="236" cy="152" rx="66" ry="6" fill="#0b1a40" opacity=".15"/>
+<path d="M186 52h100a6 6 0 016 6v74H180V58a6 6 0 016-6z" fill="#2a3244"/>
+<rect x="188" y="60" width="96" height="66" rx="2" fill="#e9f0ff"/>
+<rect x="170" y="132" width="132" height="12" rx="4" fill="#9aa4b8"/><rect x="220" y="132" width="32" height="4" rx="2" fill="#6f7a90"/>
+<circle cx="236" cy="93" r="20" fill="var(--ok)"/><path d="M226 93l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(10 286 44)"><rect x="268" y="28" width="38" height="34" rx="7" fill="var(--acc)"/><circle cx="276" cy="36" r="3" fill="var(--tint)"/><text x="289" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="var(--on)" font-family="Figtree,sans-serif">A</text></g>
+</svg></div><div class="tx"><span class="tag">Hardware · Ongoing service</span><h2>Refurbishing and selling business-grade computers</h2><p>I buy business-grade laptops, desktops and monitors from federal government operations and large organizations, refurbish them, and sell them in the St. John's area.</p><ol><li>Test each machine and note battery health, Windows 11 support and any damage</li><li>Wipe the drive and check that Windows is activated</li><li>Grade each one A, B or C on its condition</li><li>Photograph it and list it with full specs and a 14-day warranty</li></ol><div class="tags"><span>Hardware testing</span><span>Data wiping</span><span>Windows 11</span><span>Customer service</span><span>HTML, CSS, JavaScript</span></div><div class=btns><a class="btn main" href="computers/">See the computers for sale <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></article><article class="case flip" id="shopify"><div class="art"><svg viewBox="0 0 320 180" role="img" aria-label="An online store in a browser window with product tiles and a shopping cart">
+<rect width="320" height="180" fill="var(--tint)"/>
+<g transform="translate(40 22)">
+<rect width="240" height="150" rx="10" fill="#0b1a40" opacity=".12" x="4" y="6"/>
+<rect width="240" height="150" rx="10" fill="var(--card)" stroke="var(--line)"/>
+<path d="M0 10a10 10 0 0110-10h220a10 10 0 0110 10v12H0z" fill="var(--acc)" opacity=".16"/>
+<circle cx="14" cy="11" r="3.5" fill="#ef6a5b"/><circle cx="25" cy="11" r="3.5" fill="#f2b84b"/><circle cx="36" cy="11" r="3.5" fill="#4fbf7a"/>
+<rect x="52" y="6" width="120" height="10" rx="5" fill="var(--bg)"/>
+<rect x="14" y="32" width="70" height="8" rx="4" fill="var(--ink)" opacity=".75"/>
+<g fill="var(--tint)"><rect x="14" y="50" width="66" height="60" rx="7"/><rect x="88" y="50" width="66" height="60" rx="7"/><rect x="162" y="50" width="66" height="60" rx="7"/></g>
+<g><rect x="39" y="62" width="16" height="36" rx="6" fill="#c8913a"/><rect x="42" y="56" width="10" height="8" rx="2" fill="#5b3a12"/>
+<rect x="113" y="62" width="16" height="36" rx="6" fill="#c8913a"/><rect x="116" y="56" width="10" height="8" rx="2" fill="#5b3a12"/>
+<rect x="187" y="62" width="16" height="36" rx="6" fill="#c8913a"/><rect x="190" y="56" width="10" height="8" rx="2" fill="#5b3a12"/></g>
+<g fill="var(--mute)" opacity=".5"><rect x="14" y="118" width="44" height="6" rx="3"/><rect x="88" y="118" width="44" height="6" rx="3"/><rect x="162" y="118" width="44" height="6" rx="3"/></g>
+<g fill="var(--acc)"><rect x="14" y="130" width="28" height="9" rx="4.5"/><rect x="88" y="130" width="28" height="9" rx="4.5"/><rect x="162" y="130" width="28" height="9" rx="4.5"/></g>
+</g>
+<g transform="translate(248 104)"><circle r="30" fill="var(--acc)"/><path d="M-14-9h4l4 16h15l4-11h-21" fill="none" stroke="var(--on)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-4" cy="12" r="2.6" fill="var(--on)"/><circle cx="8" cy="12" r="2.6" fill="var(--on)"/><circle cx="18" cy="-18" r="9" fill="var(--ok)"/><text x="18" y="-14.5" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Figtree,sans-serif">1</text></g>
+</svg></div><div class="tx"><span class="tag">E-commerce · 2020 to present</span><h2>Moving my online store to Shopify</h2><p>I run Terra Nova Seal Oil, an online store, and handle all of its technical side myself.</p><ul><li>Migrated the store from Ecwid/Lightspeed to Shopify: exported the data, rebuilt the store and verified it</li><li>Configured the domain and DNS settings</li><li>Set up analytics tracking and app integrations</li><li>Set up shipping integrations and fulfillment workflows</li><li>Handle customer support and ongoing troubleshooting</li></ul><div class="tags"><span>Shopify</span><span>DNS</span><span>Analytics</span><span>App integrations</span><span>Customer support</span></div></div></article><article class="case" id="site"><div class="art"><svg viewBox="0 0 320 180" role="img" aria-label="This website shown on a laptop in light mode and on a phone in dark mode">
+<rect width="320" height="180" fill="var(--tint)"/>
+<ellipse cx="150" cy="156" rx="110" ry="7" fill="#0b1a40" opacity=".14"/>
+<path d="M58 30h184a6 6 0 016 6v112H52V36a6 6 0 016-6z" fill="#2a3244"/>
+<rect x="60" y="38" width="180" height="104" rx="2" fill="#fff"/>
+<rect x="60" y="38" width="180" height="40" fill="#123b9c"/>
+<rect x="70" y="48" width="62" height="7" rx="3.5" fill="#fff"/><rect x="70" y="60" width="44" height="5" rx="2.5" fill="#9db8ff"/>
+<rect x="190" y="44" width="34" height="44" rx="5" fill="#fff" transform="rotate(-4 207 66)"/>
+<g fill="#1747b5"><rect x="70" y="88" width="24" height="10" rx="2"/><rect x="100" y="88" width="24" height="10" rx="2"/><rect x="130" y="88" width="24" height="10" rx="2"/><rect x="160" y="88" width="24" height="10" rx="2"/></g>
+<g fill="#e3e6ec"><rect x="70" y="106" width="48" height="28" rx="4"/><rect x="124" y="106" width="48" height="28" rx="4"/><rect x="178" y="106" width="48" height="28" rx="4"/></g>
+<rect x="38" y="148" width="224" height="10" rx="4" fill="#9aa4b8"/>
+<g transform="translate(232 62)"><rect width="56" height="104" rx="10" fill="#111521"/><rect x="4" y="6" width="48" height="92" rx="6" fill="#0e1118"/>
+<rect x="4" y="6" width="48" height="30" rx="6" fill="#0b2461"/><rect x="10" y="14" width="26" height="5" rx="2.5" fill="#fff"/><rect x="10" y="23" width="18" height="4" rx="2" fill="#8eaefe"/>
+<g fill="#252b38"><rect x="10" y="44" width="36" height="14" rx="3"/><rect x="10" y="62" width="36" height="14" rx="3"/><rect x="10" y="80" width="36" height="12" rx="3"/></g>
+<circle cx="40" cy="50" r="3" fill="#8eaefe"/></g>
+</svg></div><div class="tx"><span class="tag">Web · 2026</span><h2>This website</h2><p>I designed and hand-coded philiplynch.ca in plain HTML, CSS and JavaScript, with no frameworks or page builders.</p><ul><li>Hosted free on GitHub Pages under my own domain</li><li>Light and dark mode, remembered across the whole site</li><li>Works on phones, tablets and desktops</li><li>Resume page prints cleanly or saves as a PDF</li></ul><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub Pages</span><span>DNS</span></div></div></article><article class="case flip" id="websites"><div class="art"><svg viewBox="0 0 320 180" role="img" aria-label="A code editor window and a globe, standing for websites and domains">
+<rect width="320" height="180" fill="var(--tint)"/>
+<g transform="translate(30 26)">
+<rect x="4" y="6" width="200" height="128" rx="10" fill="#0b1a40" opacity=".12"/>
+<rect width="200" height="128" rx="10" fill="#162033"/>
+<circle cx="14" cy="12" r="3.5" fill="#ef6a5b"/><circle cx="25" cy="12" r="3.5" fill="#f2b84b"/><circle cx="36" cy="12" r="3.5" fill="#4fbf7a"/>
+<g stroke-linecap="round" stroke-width="6">
+<path d="M16 34h28" stroke="#7fa2ff"/><path d="M52 34h60" stroke="#e7edf8" opacity=".7"/>
+<path d="M28 50h40" stroke="#f2b84b"/><path d="M76 50h50" stroke="#4fd69a"/>
+<path d="M28 66h22" stroke="#ef8bb0"/><path d="M58 66h80" stroke="#e7edf8" opacity=".7"/>
+<path d="M40 82h56" stroke="#4fd69a"/><path d="M104 82h30" stroke="#7fa2ff"/>
+<path d="M28 98h70" stroke="#e7edf8" opacity=".7"/>
+<path d="M16 114h28" stroke="#7fa2ff"/></g>
+</g>
+<g transform="translate(250 104)">
+<circle r="44" fill="var(--acc)"/>
+<g fill="none" stroke="var(--on)" stroke-width="3" opacity=".9"><circle r="30"/><ellipse rx="13" ry="30"/><path d="M-30 0h60M-26-14h52M-26 14h52"/></g>
+</g>
+</svg></div><div class="tx"><span class="tag">Web · 2002 to 2015</span><h2>Websites for small organizations and businesses</h2><p>For 13 years I ran Philip Lynch Websites, building and looking after sites for local clients.</p><ul><li>Built and maintained websites for small organizations and businesses</li><li>Managed hosting, domain setup, DNS configuration and site updates</li><li>Set up HTML/CSS customizations and domain-based email</li></ul><div class="tags"><span>Web hosting</span><span>Domains and DNS</span><span>Domain email</span><span>HTML and CSS</span></div></div></article>
+<article class="box" id="javascript"><h2>JavaScript practice projects, 2023</h2><p>Small apps I built while learning JavaScript: a tic-tac-toe game with an adjustable board, a guestbook and a food ordering app.</p><div class="btns" style="margin-top:16px"><a class="btn line" href="menu/">Open the projects <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></article>
+</div></div>
+</main>
+<footer class="foot"><div class="wrap">
+<span>© <span data-year>2026</span> Philip Lynch · St. John's, Newfoundland and Labrador</span>
+<span><a href="mailto:phlynch+website@gmail.com">phlynch+website@gmail.com</a> · <a href="https://www.linkedin.com/in/philiplynch-ca/" target="_blank" rel="noopener">LinkedIn</a></span>
+</div></footer>
+<script src="js/site.js"></script>
 </body>
 </html>
