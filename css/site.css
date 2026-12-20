@@ -227,3 +227,8 @@ a.work:hover{transform:translateY(-3px);border-color:var(--acc)}
   .job{break-inside:avoid}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* email shown only after a tap, so bots reading the page don't get it */
+.reveal{background:none;border:0;padding:6px 0;margin:0;font:inherit;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reveal:hover{color:var(--acc)}
+.hero .reveal:hover,.cta .reveal:hover,.ph .reveal:hover{color:#fff;opacity:.85}
